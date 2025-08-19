@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-sm-10 col-md-6 col-lg-5">
+    <div class="card shadow-sm p-4">
+      <h4 class="text-center mb-4">My Profile</h4>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong>Email:</strong> {{ user.email }}</li>
+        <li class="list-group-item"><strong>Created At:</strong> {{ user.created_at }}</li>
+        <li class="list-group-item"><strong>Name:</strong> {{ user.name|default:"-" }}</li>
+        <li class="list-group-item"><strong>Grade:</strong> {{ user.grade|default:"-" }}</li>
+        <li class="list-group-item"><strong>Roll No:</strong> {{ user.roll_no|default:"-" }}</li>
+      </ul>
+      <div class="mt-4">
+        <form action="{% url 'logout' %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger w-100">Logout</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

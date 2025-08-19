@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-sm-10 col-md-6 col-lg-5">
+    <div class="card shadow-sm p-4">
+      <h4 class="text-center mb-4">Login with Email</h4>
+      <form method="POST" action="{% url 'request_otp' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="email" class="form-label">Email address</label>
+          <input type="email" class="form-control" id="email" name="email" placeholder="Enter your student email" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Send OTP</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
